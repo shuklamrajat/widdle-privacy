@@ -144,7 +144,7 @@ APPS = [
     blurb="A home inventory for insurance, moving and warranties. Snap a photo, add the price, and every item lands in its room with its receipt and warranty, ready for a claim.",
     keep=7, backup_screen="Backup and restore",
     shots=["01", "03", "04"],
-    shot_alt=["Housetally rooms and home value", "Housetally warranties counting down", "Housetally claim report"],
+    shot_alt=["Housetally rooms and home value", "Housetally warranties counting down", "Meet Housetally, room by room"],
     steps=[("Pick a room", "Living room, Kitchen, Bedroom, Office and Garage are ready."),
            ("Add an item", "A photo, what you paid, its receipt and warranty."),
            ("Be ready", "Your home's total adds up, and a claim report is one tap away.")],

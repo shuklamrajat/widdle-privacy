@@ -89,7 +89,7 @@ def illo(a):
 <path d="M320 60a34 34 0 1 0 28 54 28 28 0 1 1-28-54z" fill="{c2}"/>
 <g><rect x="120" y="150" width="62" height="120" rx="18" fill="#fff" stroke="{c}" stroke-width="7"/><rect class="fill" x="127" y="190" width="48" height="74" rx="12" fill="#fff4e6" stroke="#f3d9b5" stroke-width="2"/><rect x="132" y="130" width="38" height="24" rx="8" fill="{c2}"/></g>
 <g><rect x="200" y="170" width="56" height="100" rx="16" fill="#fff" stroke="{c}" stroke-width="7"/><rect class="fill" x="207" y="205" width="42" height="60" rx="10" fill="#fff4e6" stroke="#f3d9b5" stroke-width="2" style="animation-delay:-2s"/><rect x="211" y="152" width="34" height="22" rx="8" fill="{c2}"/></g>
-<g class="fl"><rect x="276" y="214" width="84" height="56" rx="12" fill="#e9f3ff" stroke="#a9c8ea" stroke-width="4"/><text x="318" y="249" font-size="16" font-weight="800" text-anchor="middle" fill="#4a6f96">USE NEXT</text></g>
+<g class="fl"><rect x="270" y="214" width="104" height="56" rx="12" fill="#e9f3ff" stroke="#a9c8ea" stroke-width="4"/><text x="322" y="248" font-size="14" font-weight="800" text-anchor="middle" fill="#4a6f96">USE NEXT</text></g>
 <g class="fly"><g transform="translate(190 86)"><ellipse cx="0" cy="0" rx="28" ry="22" fill="{c}"/><circle cx="20" cy="-14" r="14" fill="{c}"/><circle class="blink" cx="24" cy="-16" r="3" fill="#fff"/><path d="M33-12l12 4-12 4z" fill="#f3b33d"/><path class="wing" d="M-14-4c6-24 26-26 30-8z" fill="{a['ink']}"/></g></g>'''
     return f'<svg class="illo" viewBox="0 0 420 320" role="img" aria-label="{E(a["name"])} illustration">{stars}{body}</svg>'
 
