@@ -115,14 +115,14 @@ def topbar(depth, current=None):
     links = "".join(
         f'<a href="{r}apps/{a["slug"]}/"{" aria-current=page" if a["slug"]==current else ""}><img src="{r}assets/img/{a["slug"]}-icon.png" alt="" width="20" height="20"><span>{E(a["name"])}</span></a>'
         for a in D.APPS)
-    return f'<header class="top"><div class="wrap"><a class="logo" href="{r}" aria-label="Widdle Studio Apps home">{logo()}<span class="word">Widdle Studio Apps</span></a><nav class="nav" aria-label="Apps">{links}</nav></div></header>'
+    return f'<header class="top"><div class="wrap"><a class="logo" href="{r or './'}" aria-label="Widdle Studio Apps home">{logo()}<span class="word">Widdle Studio Apps</span></a><nav class="nav" aria-label="Apps">{links}</nav></div></header>'
 
 def footer(depth):
     r = "../" * depth
     apps = "".join(f'<li><a href="{r}apps/{a["slug"]}/">{E(a["name"])}</a></li>' for a in D.APPS)
     priv = "".join(f'<li><a href="{r}{a["slug"]}/">{E(a["name"])} privacy</a></li>' for a in D.APPS)
     return f'''<footer><div class="wrap cols">
-<div><a class="logo" href="{r}">{logo()}<span>Widdle Studio Apps</span></a><p style="margin-top:10px">Calm, private little apps for iPhone and iPad. No accounts, and your data stays on your device.</p>
+<div><a class="logo" href="{r or './'}">{logo()}<span>Widdle Studio Apps</span></a><p style="margin-top:10px">Calm, private little apps for iPhone and iPad. No accounts, and your data stays on your device.</p>
 <p>Questions? <a href="mailto:{D.EMAIL}">{D.EMAIL}</a><br>Made with care by {D.SIGN}.</p></div>
 <div><h4>Apps</h4><ul>{apps}<li><a href="{D.READER["site"]}">Widdle Reader</a></li></ul></div>
 <div><h4>Privacy</h4><ul>{priv}</ul></div>

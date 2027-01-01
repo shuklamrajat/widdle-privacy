@@ -1,8 +1,13 @@
 (function(){
   // Reveal sections as they scroll into view.
   var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  // Only hide what starts below the fold, so nothing can stay hidden. ?still turns it off (used by the screenshot test).
+  var still=/[?&]still\b/.test(location.search)||!('IntersectionObserver' in window);
+  if(still){els.forEach(function(e){e.classList.add('in')});}
   else{
+    var vh=window.innerHeight;
+    els.forEach(function(e){if(e.getBoundingClientRect().top<vh)e.classList.add('in');else e.classList.add('pre');});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000);
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(e){io.observe(e)});
   }
