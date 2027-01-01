@@ -5,7 +5,7 @@ Writes: index.html, apps/<slug>/index.html, <slug>/support/index.html,
 404.html, assets/. Leaves every <slug>/index.html privacy policy alone.
 Usage: python3 -I build.py OUT RAW_IMAGES_DIR
 """
-import html, json, os, shutil, sys
+import hashlib, html, json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data as D
 from PIL import Image
@@ -14,6 +14,7 @@ OUT, RAW = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 SITE = "https://shuklamrajat.github.io/widdle-privacy/"
+VER = hashlib.sha1(b"".join(open(os.path.join(HERE, "assets", f), "rb").read() for f in ("site.css", "site.js"))).hexdigest()[:8]
 
 def w(path, text):
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -107,7 +108,7 @@ def head(title, desc, depth, accent=None, soft=None, ink=None, canon=""):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">
 <meta name="theme-color" content="{accent or '#6f52e8'}"><link rel="canonical" href="{SITE}{canon}">
-<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{r}assets/site.css">
+<link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{r}assets/site.css?v={VER}">
 </head><body{style}><a class="skip" href="#main">Skip to content</a>'''
 
 def topbar(depth, current=None):
@@ -127,7 +128,7 @@ def footer(depth):
 <div><h4>Apps</h4><ul>{apps}<li><a href="{D.READER["site"]}">Widdle Reader</a></li></ul></div>
 <div><h4>Privacy</h4><ul>{priv}</ul></div>
 </div><div class="wrap" style="margin-top:20px">© 2027 Widdle Studios. Apple, iPhone and iPad are trademarks of Apple Inc.</div></footer>
-<script src="{r}assets/site.js"></script></body></html>'''
+<script src="{r}assets/site.js?v={VER}"></script></body></html>'''
 
 def faq_block(items, fid, placeholder):
     qs = "".join(
