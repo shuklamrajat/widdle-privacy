@@ -114,7 +114,7 @@ def head(title, desc, depth, accent=None, soft=None, ink=None, canon=""):
 def topbar(depth, current=None):
     r = "../" * depth
     links = "".join(
-        f'<a href="{r}apps/{a["slug"]}/"{" aria-current=page" if a["slug"]==current else ""}><img src="{r}assets/img/{a["slug"]}-icon.png" alt="" width="20" height="20"><span>{E(a["name"])}</span></a>'
+        f'<a href="{r}apps/{a["slug"]}/" aria-label="{E(a["name"])}"{" aria-current=page" if a["slug"]==current else ""}><img src="{r}assets/img/{a["slug"]}-icon.png" alt="" width="20" height="20"><span>{E(a["name"])}</span></a>'
         for a in D.APPS)
     return f'<header class="top"><div class="wrap"><a class="logo" href="{r or './'}" aria-label="Widdle Studio Apps home">{logo()}<span class="word">Widdle Studio Apps</span></a><nav class="nav" aria-label="Apps">{links}</nav></div></header>'
 
