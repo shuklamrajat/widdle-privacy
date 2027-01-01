@@ -26,10 +26,11 @@ def timecard(c):
 <text x="152" y="238" class="h" font-size="24" fill="{INK}">$1,235?</text></g></svg>'''
 
 def receipt(c):
-    zig = "".join(f"L{20+i*12} {248 if i%2==0 else 256}" for i in range(19))
+    pts = " ".join(f"L{240-i*11} {256 if i%2 else 248}" for i in range(21))
+    zig = f"M20 12H240V248{pts}Z"
     return f'''<svg viewBox="0 0 260 280" class="obj" role="img" aria-label="A restaurant receipt with a tip written in">
-<g filter="url(#paper)"><path d="M20 12h220v236{zig[1:]}L20 248z" fill="#fffef9"/></g>
-<g filter="url(#rough)" fill="{INK}"><path d="M20 12h220v236{zig[1:]}L20 248z" fill="none" stroke="{INK}" stroke-width="1.8"/>
+<g filter="url(#paper)"><path d="{zig}" fill="#fffef9"/></g>
+<g filter="url(#rough)" fill="{INK}"><path d="{zig}" fill="none" stroke="{INK}" stroke-width="1.8"/>
 <text x="130" y="44" text-anchor="middle" font-size="17" font-weight="800" fill="{c}">Table 12</text>
 <g font-family="Courier New,monospace" font-size="13"><text x="36" y="78">2 pasta</text><text x="224" y="78" text-anchor="end">38.00</text>
 <text x="36" y="98">wine</text><text x="224" y="98" text-anchor="end">24.00</text><text x="36" y="118">dessert</text><text x="224" y="118" text-anchor="end">11.50</text>
